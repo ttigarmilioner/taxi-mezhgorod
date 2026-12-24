@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вариант В. Заказ одной фразой</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}button,select{cursor:pointer}
+a{color:inherit}a:hover{color:inherit;opacity:.75}
+.top{display:flex;align-items:center;gap:28px;min-height:76px}.logo{font-size:28px;font-weight:800;text-decoration:none;letter-spacing:-.02em}
+.town{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;padding:0;font-size:16px}
+.nav{display:flex;gap:26px;margin-left:auto}.nav a{text-decoration:none;font-size:16px;line-height:44px}.tel{font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap;line-height:44px}
+@media(max-width:1080px){.nav{display:none}.tel{margin-left:auto}}
+@media(max-width:560px){.top{flex-wrap:wrap;gap:0 14px;padding-block:8px;min-height:0}.town{order:3;width:100%;min-height:36px;font-size:15px}.tel{font-size:16px}.logo{font-size:25px}}
+.c{font-family:"Sofia Sans",Arial,sans-serif;background:#ffcb05;color:#111;min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:1328px;margin:0 auto}.pad{padding:0 56px}
+.c h1{margin:14px 0 10px;font-size:24px;line-height:1.2;font-weight:700}
+.say{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:0 40px;align-items:start;padding-bottom:36px}
+.ln{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(50px,8.2vw,118px);line-height:1.02;letter-spacing:-.022em}.l1{grid-column:1/-1}
+.pick{position:relative;display:inline-block;border-bottom:.055em solid #111;line-height:.92;transition:background .15s}.pick:hover{background:#ffe27a}.pick:focus-within{background:#fff}
+.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:18px;font-family:Arial,sans-serif;letter-spacing:0}
+.pick svg{width:.24em;height:.24em;margin-left:.1em;vertical-align:.13em}
+.ord{background:#fff;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.ord .in{display:block;width:100%;height:54px;border:2px solid #111;border-radius:6px;background:#fff;padding:0 14px;font-size:19px;margin-top:4px}
+.go{height:60px;width:100%;border:0;border-radius:6px;background:#111;color:#fff;font-size:20px;font-weight:700}.go:hover{background:#333}.c :focus-visible{outline:3px solid #0a55bd;outline-offset:2px}
+.agree{display:flex;gap:10px;align-items:center;font-size:15px;min-height:28px}.agree input{width:22px;height:22px;flex:none;margin:0;accent-color:#111}.err{margin:0;color:#b3180f;font-size:16px}
+.done{display:flex;flex-direction:column;gap:8px;font-size:18px}.done b{font-size:25px}.done button{align-self:flex-start;min-height:44px;border:0;background:none;padding:0;text-decoration:underline}
+.turn{min-height:44px;border:0;background:none;padding:0;font-size:18px;font-weight:600;display:inline-flex;align-items:center;gap:8px;margin-top:22px;text-decoration:underline;text-underline-offset:4px}
+.road{background:#1d1d1f;color:#fff;margin-top:auto;padding-block:20px 0}.track{position:relative;height:150px}
+.stop{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:17px;line-height:1.25;white-space:nowrap;transition:left .7s}.stop b{display:block;font-weight:700}.stop i{position:absolute;left:50%;top:48px;width:3px;height:16px;margin-left:-1.5px;background:#fff}.stop.s0{left:0;transform:none;text-align:left}.stop.s0 i{left:1px}.stop.s2{left:auto;right:0;transform:none;text-align:right}.stop.s2 i{left:auto;right:0}
+.dash{position:absolute;left:-60px;right:-60px;top:104px;height:5px;background:repeating-linear-gradient(90deg,#fff 0 46px,transparent 46px 84px)}
+.car{position:absolute;top:72px;width:148px;margin-left:-74px;transition:left .9s cubic-bezier(.3,.7,.2,1)}
+@media(max-width:1080px){.pad{padding:0 32px}.say{grid-template-columns:minmax(0,1fr)}.ln{font-size:clamp(46px,11.6vw,124px)}.ord{margin-top:22px}}
+@media(max-width:560px){.pad{padding:0 16px}.c h1{font-size:19px;margin-top:6px}.ln{font-size:15.4vw}.ord{padding:18px}.turn{margin-top:14px}.stop{font-size:14px}.car{width:104px;margin-left:-52px;top:81px}.road{overflow:hidden}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div class="c" id="top"><div class="pad"><div class="wrap"><header class="top"><a class="logo" href="#top">Выезд</a><button class="town" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 14.500s5-4.300 5-8.200A5 5 0 0 0 3 6.300c0 3.900 5 8.200 5 8.200z"></path><circle cx="8" cy="6.300" r="1.600"></circle></svg>Нижний Новгород</button><nav class="nav" aria-label="Разделы"><a href="#top">Направления</a><a href="#top">Тарифы</a><a href="#top">Аэропорт и вокзалы</a><a href="#top">Компаниям</a></nav><a class="tel" href="tel:+78310000000">+7 (831) 000-00-00</a></header><main><h1>Такси межгород из Нижнего Новгорода</h1><form class="say" onSubmit="{{send}}" noValidate="{{true}}">
+<div class="ln l1">{{line1}}</div><div><div class="ln">{{prep}} <span class="pick"><span aria-hidden="true">{{cityWord}}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 6l8 8 8-8"></path></svg></span><select aria-label="Город" value="{{to}}" onChange="{{setTo}}"><option value="msk">Москва</option><option value="vla">Владимир</option><option value="yar">Ярославль</option><option value="iva">Иваново</option><option value="kir">Киров</option><option value="yos">Йошкар-Ола</option><option value="kaz">Казань</option><option value="che">Чебоксары</option><option value="sar">Саранск</option><option value="arz">Арзамас</option><option value="svr">Саров</option><option value="other">Другой город</option></select></span></div><div class="ln"><span class="pick"><span aria-hidden="true">{{day}}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 6l8 8 8-8"></path></svg></span><select aria-label="День" value="{{day}}" onChange="{{setDay}}"><option value="сегодня">сегодня</option><option value="завтра">завтра</option><option value="послезавтра">послезавтра</option></select></span> <span class="pick"><span aria-hidden="true">{{part}}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 6l8 8 8-8"></path></svg></span><select aria-label="Время суток" value="{{part}}" onChange="{{setPart}}"><option value="утром">утром</option><option value="днём">днём</option><option value="вечером">вечером</option><option value="ночью">ночью</option></select></span></div><div class="ln"><span class="pick"><span aria-hidden="true">{{whoWord}}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 6l8 8 8-8"></path></svg></span><select aria-label="Сколько пассажиров" value="{{who}}" onChange="{{setWho}}"><option value="1">без попутчиков</option><option value="2">вдвоём</option><option value="3">втроём</option><option value="4">вчетвером</option><option value="5">впятером</option><option value="6">вшестером</option></select></span></div>
+<button class="turn" type="button" onClick="{{swap}}">{{turn}}</button></div>
+<div class="ord"><div aria-live="polite"><div style="font-size:54px;line-height:1;font-weight:800;letter-spacing:-.03em">{{price}}</div><div style="font-size:17px;margin-top:6px">{{trip}}</div></div>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}"><div class="done" role="status"><b>Заявка принята</b><span>Диспетчер перезвонит, подтвердит цену и время подачи.</span><button type="button" onClick="{{again}}">Изменить поездку</button></div></sc-if><sc-if value="{{form}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:12px"><label style="font-size:16px">Телефон<input class="in" type="tel" autocomplete="tel" placeholder="+7" value="{{phone}}" onChange="{{setPhone}}"></label><sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><p class="err" role="alert">{{err}}</p></sc-if><button class="go" type="submit">Заказать поездку</button><label class="agree"><input type="checkbox" checked="{{agree}}" onChange="{{setAgree}}"><span>Согласен на <a href="#top">обработку персональных данных</a></span></label></div></sc-if></div>
+</form></main></div></div>
+<div class="road pad"><div class="wrap track"><div class="dash"></div><div class="stop s0"><b>{{start}}</b>0 км<i></i></div><sc-if value="{{hasVia}}" hint-placeholder-val="{{true}}"><div class="stop" style="left:{{viaX}}"><b>{{viaN}}</b>{{viaKm}}<i></i></div></sc-if><div class="stop s2"><b>{{end}}</b>{{endKm}}<i></i></div><svg class="car" style="left:{{carX}}" viewBox="0 0 148 70" aria-hidden="true"><rect x="22" y="1" width="22" height="68" rx="4" fill="#000"></rect><rect x="104" y="1" width="22" height="68" rx="4" fill="#000"></rect><path d="M14 6Q40 3 74 4T132 9Q146 14 146 35T132 61Q108 66 74 66T14 64Q3 60 3 35T14 6z" fill="#ffcb05"></path><path d="M94 11Q110 18 110 35T94 59L82 54V16z" fill="#22303a"></path><path d="M26 14Q20 22 20 35T26 56L38 52V18z" fill="#22303a"></path><path d="M40 10H80L76 14H44zM40 60H80L76 56H44z" fill="#22303a"></path><rect x="52" y="24" width="16" height="22" rx="3" fill="#fff"></rect><path d="M52 24h8v5.500h-8zM60 29.500h8V35h-8zM52 35h8v5.500h-8zM60 40.500h8V46h-8z" fill="#111"></path><path d="M137 13l6 7v6l-6-5zM137 57l6-7v-6l-6 5z" fill="#fff"></path></svg></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+const CITIES={
+msk:{n:'Москва',v:'Москву',g:'Москвы',km:425,s:'L2',via:['Владимир',240]},
+vla:{n:'Владимир',v:'Владимир',g:'Владимира',km:240,s:'L2'},
+yar:{n:'Ярославль',v:'Ярославль',g:'Ярославля',km:350,s:'L1',via:['Иваново',240]},
+iva:{n:'Иваново',v:'Иваново',g:'Иванова',km:240,s:'L1'},
+kir:{n:'Киров',v:'Киров',g:'Кирова',km:570,s:'U',via:['Шахунья',240]},
+yos:{n:'Йошкар-Ола',v:'Йошкар-Олу',g:'Йошкар-Олы',km:330,s:'U',via:['Чебоксары',240]},
+kaz:{n:'Казань',v:'Казань',g:'Казани',km:395,s:'R1',via:['Чебоксары',240]},
+che:{n:'Чебоксары',v:'Чебоксары',g:'Чебоксар',km:240,s:'R1'},
+sar:{n:'Саранск',v:'Саранск',g:'Саранска',km:290,s:'R2',via:['Арзамас',112]},
+arz:{n:'Арзамас',v:'Арзамас',g:'Арзамаса',km:112,s:'R2'},
+svr:{n:'Саров',v:'Саров',g:'Сарова',km:190,s:'R2',via:['Арзамас',112]}
+};
+const RATE={eco:35,com:42,van:60};
+const rub=(n)=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
+const cost=(km,c)=>Math.round(km*RATE[c]/100)*100;
+const iso=(add)=>{const d=new Date();d.setDate(d.getDate()+add);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={to:'msk',rev:false,date:iso(1),time:'09:00',cls:'eco',day:'завтра',part:'утром',who:'2',phone:'',agree:false,err:'',done:false};}
+  base(){
+    const s=this.state,c=CITIES[s.to],set=(k)=>(e)=>this.setState({[k]:e.target.value,done:false,err:''});
+    const cls=this.phrase?(+s.who>4?'van':'eco'):s.cls;
+    const min=c?Math.round(c.km/75*60/10)*10:0;
+    const v={to:s.to,date:s.date,today:iso(0),time:s.time,cls:s.cls,phone:s.phone,agree:s.agree,err:s.err,hasErr:!!s.err,done:s.done,form:!s.done,
+      price:c?rub(cost(c.km,cls)):'По запросу',
+      trip:c?c.km+' км, около '+Math.floor(min/60)+' ч'+(min%60?' '+min%60+' мин':''):'Стоимость рассчитает диспетчер',
+      homeLabel:s.rev?'Куда':'Откуда',cityLabel:s.rev?'Откуда':'Куда',dir:s.rev?'column-reverse':'column',rowdir:s.rev?'row-reverse':'row',
+      setTo:set('to'),setDate:set('date'),setTime:set('time'),setCls:set('cls'),setPhone:set('phone'),
+      setAgree:(e)=>this.setState({agree:e.target.checked,err:''}),
+      swap:()=>this.setState({rev:!s.rev,done:false}),
+      again:()=>this.setState({done:false}),
+      send:(e)=>{e.preventDefault();
+        if(s.phone.replace(/\D/g,'').length<10)return this.setState({err:'Укажите номер целиком, например +7 900 123-45-67'});
+        if(!s.agree)return this.setState({err:'Отметьте согласие, без него мы не можем принять номер'});
+        this.setState({done:true,err:''});}};
+    for(const k in CITIES){v[k]={pick:()=>this.setState({to:k,done:false}),on:s.to===k,cls:s.to===k?'city on':'city',p:rub(cost(CITIES[k].km,cls)),km:CITIES[k].km+' км'};}
+    return v;
+  }
+  get phrase(){return true;}
+  renderVals(){const s=this.state,v=this.base(),c=CITIES[s.to],n=c?c.n:'Другой город',set=(k)=>(e)=>this.setState({[k]:e.target.value,done:false});
+    v.line1=s.rev?'Еду в Нижний Новгород':'Еду из Нижнего Новгорода';v.prep=s.rev?'из':'в';
+    v.cityWord=c?(s.rev?c.g:c.v):(s.rev?'другого города':'другой город');
+    v.day=s.day;v.part=s.part;v.who=s.who;v.whoWord=['','без попутчиков','вдвоём','втроём','вчетвером','впятером','вшестером'][+s.who];
+    v.setDay=set('day');v.setPart=set('part');v.setWho=set('who');v.turn=s.rev?'Еду из Нижнего Новгорода':'Нужно обратно, в Нижний Новгород';
+    v.start=s.rev?n:'Нижний Новгород';v.end=s.rev?'Нижний Новгород':n;v.endKm=c?c.km+' км':'';
+    const a=c&&c.via,k=a?(s.rev?c.km-a[1]:a[1]):0;v.hasVia=!!a;v.viaN=a?a[0]:'';v.viaKm=k+' км';v.viaX=a?k/c.km*100+'%':'50%';
+    v.carX=a?Math.max(24,k/c.km*50)+'%':'50%';
+    if(+s.who>4&&c)v.trip=v.trip+', минивэн';
+    return v;}
+}
+</script>
+</body>
+</html>

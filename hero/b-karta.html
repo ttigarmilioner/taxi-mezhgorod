@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вариант Б. Карта направлений</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&display=swap">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}button,select{cursor:pointer}
+a{color:inherit}a:hover{color:inherit;opacity:.75}
+.top{display:flex;align-items:center;gap:28px;min-height:76px}.logo{font-size:28px;font-weight:800;text-decoration:none;letter-spacing:-.02em}
+.town{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;padding:0;font-size:16px}
+.nav{display:flex;gap:26px;margin-left:auto}.nav a{text-decoration:none;font-size:16px;line-height:44px}.tel{font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap;line-height:44px}
+@media(max-width:1080px){.nav{display:none}.tel{margin-left:auto}}
+@media(max-width:560px){.top{flex-wrap:wrap;gap:0 14px;padding-block:8px;min-height:0}.town{order:3;width:100%;min-height:36px;font-size:15px}.tel{font-size:16px}.logo{font-size:25px}}
+.b{font-family:"Onest",Arial,sans-serif;color:#10291c;background:#d5e5c6}
+.b .top{padding-inline:56px;background:#fff}
+.stage{position:relative;height:690px;overflow:hidden}
+.map{position:absolute;right:0;top:0;width:1440px;aspect-ratio:1440/690}.map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.head{position:absolute;left:56px;top:44px;width:470px;z-index:2}.head h1{margin:0;font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-.035em}.head p{margin:16px 0 0;font-size:18px;line-height:1.45;max-width:290px}
+.cost{position:absolute;left:56px;bottom:36px;z-index:2}.cost b{display:block;font-size:68px;line-height:1;font-weight:800;letter-spacing:-.045em;color:#c8102e}.cost>span{font-size:18px;display:block;margin-top:8px}
+.city{position:absolute;border:0;background:none;padding:0;width:44px;height:44px;margin:-22px 0 0 -22px}.city::before{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff;border:4px solid #10291c;transition:inset .15s}.city:hover::before{inset:11px}
+.city>span{position:absolute;left:36px;top:50%;transform:translateY(-50%);text-align:left;white-space:nowrap;font-size:15px;line-height:1.2}.city>span b{display:block;font-size:18px;font-weight:700}
+.city.on{z-index:2}.city.on::before{inset:9px;background:#c8102e;border-color:#fff}.city.on>span{background:#c8102e;color:#fff;border-radius:8px;padding:6px 11px;left:40px}
+.l span,.city.l.on>span{left:auto;right:36px;text-align:right}.l .city>span,.l .city.on>span{left:auto;right:38px;text-align:right}.d .city>span,.d .city.on>span{left:50%;top:38px;transform:translateX(-50%);text-align:center}
+.u .city>span,.u .city.on>span{left:50%;top:auto;bottom:38px;transform:translateX(-50%);text-align:center}
+.nn{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:8px;background:#10291c;border:4px solid #fff}.nn span{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:22px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+.bar{background:#10291c;color:#fff;padding:22px 56px 18px}.bar form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.fld{display:block;font-size:14px;flex:1 1 130px;color:#d5e5c6}.in{display:block;width:100%;height:54px;margin-top:5px;border:0;border-radius:8px;background:#fff;color:#10291c;padding:0 12px;font-size:17px;font-weight:600;line-height:54px;white-space:nowrap}
+.b :focus-visible{outline:3px solid #c8102e;outline-offset:2px}.bar :focus-visible{outline-color:#8fc6ff}
+.route{display:flex;gap:6px;align-items:flex-end;flex:3 1 390px}.sw{width:46px;height:54px;flex:none;border:0;border-radius:8px;background:#2a4a39;color:#fff;display:grid;place-items:center;padding:0}
+.go{height:54px;border:0;border-radius:8px;background:#e0213f;color:#fff;font-size:17px;font-weight:700;padding:0 18px;flex:1 0 auto;white-space:nowrap}.go:hover{background:#c8102e}
+.agree{display:inline-flex;gap:10px;align-items:center;font-size:14px;min-height:30px}.agree input{width:20px;height:20px;margin:0;accent-color:#e0213f}.err{margin:0;font-size:15px;color:#ffb9c2}.foot{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
+.done{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;font-size:17px;min-height:109px}.done b{font-size:24px}.done button{min-height:44px;border:0;background:none;text-decoration:underline;padding:0}
+@media(max-width:1240px){.stage{height:auto;display:flex;flex-direction:column;padding:28px 0 0}.head,.cost{position:static;width:auto;padding:0 32px}.head p{max-width:none}.map{position:relative;right:auto;width:128%;margin-left:-27%;flex:none;margin-top:14px}.cost{padding-block:14px 22px}.b .top,.bar{padding-inline:32px}}
+@media(max-width:560px){.head,.cost{padding-inline:16px}.head h1{font-size:34px}.head p{font-size:16px;margin-top:10px}.cost b{font-size:52px}.cost>span{font-size:16px}.b .top,.bar{padding-inline:16px}.bar .fld{flex-basis:46%}.bar .route{flex-basis:100%}.bar .route .fld{flex:1 1 0}.city>span b{font-size:13px;font-weight:600}.city i{display:none}.city::before{inset:17px;border-width:2.5px}.city.on::before{inset:14px}.city>span,.city.on>span{left:32px}.city.on>span{padding:3px 7px}.l .city>span,.l .city.on>span{right:32px}.d .city>span,.d .city.on>span{top:32px}.u .city>span,.u .city.on>span{bottom:31px;top:auto;left:50%}.d .city>span,.d .city.on>span{left:50%}.nn{width:16px;height:16px;border-width:3px;border-radius:5px}.nn span{font-size:14px;bottom:15px}.in{padding:0 9px;font-size:16px}.go{flex-basis:100%}.map text{display:none}}
+.city i{font-style:normal}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div class="b" id="top"><header class="top"><a class="logo" href="#top">Выезд</a><button class="town" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 14.500s5-4.300 5-8.200A5 5 0 0 0 3 6.300c0 3.900 5 8.200 5 8.200z"></path><circle cx="8" cy="6.300" r="1.600"></circle></svg>Нижний Новгород</button><nav class="nav" aria-label="Разделы"><a href="#top">Направления</a><a href="#top">Тарифы</a><a href="#top">Аэропорт и вокзалы</a><a href="#top">Компаниям</a></nav><a class="tel" href="tel:+78310000000">+7 (831) 000-00-00</a></header><main><div class="stage">
+<div class="head"><h1>Междугороднее такси из Нижнего Новгорода</h1><p>Выберите город на карте. Цена указана за всю машину.</p></div>
+<div class="map"><svg viewBox="0 0 1440 690" aria-hidden="true"><g stroke="#3d94d1"><path d="M67 280C78 294 113 353 133 361C153 369 167 343 188 329C209 315 231 284 259 279C286 273 331 302 353 294C375 286 374 254 392 231C410 208 442 174 459 154C475 134 471 108 490 111C509 113 545 164 572 171C599 178 624 150 653 154C682 158 720 185 749 196C777 206 809 203 823 217C837 231 826 265 831 280C836 295 842 298 852 309C863 321 875 339 894 351C912 364 938 380 964 385C990 390 1029 388 1051 382C1072 377 1079 353 1095 351C1112 350 1126 367 1149 375C1171 383 1207 390 1231 399C1254 408 1277 411 1290 430C1302 448 1310 486 1305 511C1301 536 1273 560 1262 581C1252 602 1244 611 1243 637C1241 663 1252 719 1254 735" stroke-width="9"></path><path d="M749 196C761 199 809 203 823 217C837 231 830 270 831 280" stroke-width="20"></path><path d="M1051 382C1058 377 1079 353 1095 351C1112 350 1140 371 1149 375" stroke-width="16"></path><path d="M1290 430C1292 443 1310 486 1305 511C1301 536 1273 560 1262 581C1252 602 1244 611 1243 637C1241 663 1252 719 1254 735" stroke-width="26"></path><path d="M361 592C365 586 371 562 384 556C397 549 422 558 439 553C456 548 466 522 486 528C506 534 533 580 557 588C580 596 605 585 627 578C649 571 675 561 690 547C705 534 709 512 717 497C726 482 725 475 742 459C759 444 801 420 819 405C837 389 838 377 851 368C863 359 887 354 894 351" stroke-width="7"></path><path d="M1599 413C1584 419 1537 434 1505 448C1474 462 1444 488 1411 497C1379 506 1326 503 1309 504" stroke-width="16"></path><path d="M1286 -7C1295 0 1346 16 1341 35C1335 54 1252 75 1254 105C1257 135 1322 173 1356 217C1390 261 1437 331 1458 371C1479 411 1478 441 1482 455" stroke-width="5"></path></g>
+<g stroke="#ffffff" stroke-width="6"><path d="M894 353C870 355 800 364 753 368C706 373 636 379 612 381M612 381C594 386 538 404 502 413C465 422 412 431 394 434"></path><path d="M894 353C873 343 808 310 768 294C729 278 675 265 656 259M656 259C647 252 618 231 604 217C589 203 576 182 570 175"></path><path d="M894 353C909 336 954 283 988 252C1022 221 1058 194 1098 165C1137 136 1183 98 1223 77C1263 56 1318 48 1338 42"></path><path d="M894 353C913 361 969 397 1011 402C1054 406 1126 384 1149 381M1149 381C1157 369 1190 322 1199 311"></path><path d="M894 353C913 361 969 397 1011 402C1054 406 1126 384 1149 381M1149 381C1161 388 1199 417 1223 424C1247 432 1282 427 1294 427"></path><path d="M894 353C893 364 892 398 890 420C888 442 883 474 881 484M881 484C891 498 923 539 941 567C958 595 979 639 986 654"></path><path d="M894 353C893 364 892 398 890 420C888 442 883 474 881 484M881 484C874 495 847 538 840 549"></path></g><path d="{{road}}" stroke="#c8102e" stroke-width="10"></path>
+<g fill="#1a5f94" stroke="none" font-size="17" font-style="italic"><text x="745" y="182">Волга</text><text x="640" y="560">Ока</text></g></svg><div class="d"><button type="button" class="{{msk.cls}}" aria-pressed="{{msk.on}}" onClick="{{msk.pick}}" style="left:27.33%;top:62.90%"><span><b>Москва</b><i>{{msk.p}}</i></span></button></div><div class="d"><button type="button" class="{{vla.cls}}" aria-pressed="{{vla.on}}" onClick="{{vla.pick}}" style="left:42.52%;top:55.19%"><span><b>Владимир</b><i>{{vla.p}}</i></span></button></div><div class="r"><button type="button" class="{{yar.cls}}" aria-pressed="{{yar.on}}" onClick="{{yar.pick}}" style="left:39.58%;top:25.36%"><span><b>Ярославль</b><i>{{yar.p}}</i></span></button></div><div class="r"><button type="button" class="{{iva.cls}}" aria-pressed="{{iva.on}}" onClick="{{iva.pick}}" style="left:45.57%;top:37.54%"><span><b>Иваново</b><i>{{iva.p}}</i></span></button></div><div class="l"><button type="button" class="{{kir.cls}}" aria-pressed="{{kir.on}}" onClick="{{kir.pick}}" style="left:92.88%;top:6.09%"><span><b>Киров</b><i>{{kir.p}}</i></span></button></div><div class="u"><button type="button" class="{{yos.cls}}" aria-pressed="{{yos.on}}" onClick="{{yos.pick}}" style="left:83.25%;top:45.04%"><span><b>Йошкар-Ола</b><i>{{yos.p}}</i></span></button></div><div class="d"><button type="button" class="{{kaz.cls}}" aria-pressed="{{kaz.on}}" onClick="{{kaz.pick}}" style="left:89.83%;top:61.88%"><span><b>Казань</b><i>{{kaz.p}}</i></span></button></div><div class="d"><button type="button" class="{{che.cls}}" aria-pressed="{{che.on}}" onClick="{{che.pick}}" style="left:79.76%;top:55.19%"><span><b>Чебоксары</b><i>{{che.p}}</i></span></button></div><div class="r"><button type="button" class="{{sar.cls}}" aria-pressed="{{sar.on}}" onClick="{{sar.pick}}" style="left:68.49%;top:94.75%"><span><b>Саранск</b><i>{{sar.p}}</i></span></button></div><div class="r"><button type="button" class="{{arz.cls}}" aria-pressed="{{arz.on}}" onClick="{{arz.pick}}" style="left:61.20%;top:70.20%"><span><b>Арзамас</b><i>{{arz.p}}</i></span></button></div><div class="l"><button type="button" class="{{svr.cls}}" aria-pressed="{{svr.on}}" onClick="{{svr.pick}}" style="left:58.36%;top:79.54%"><span><b>Саров</b><i>{{svr.p}}</i></span></button></div><div class="nn" style="left:62.07%;top:51.13%"><span>Нижний Новгород</span></div></div>
+<div class="cost" aria-live="polite"><b>{{price}}</b><span>{{trip}}</span></div></div>
+<div class="bar"><sc-if value="{{done}}" hint-placeholder-val="{{false}}"><div class="done" role="status"><b>Заявка принята</b><span>Диспетчер перезвонит, подтвердит цену и время подачи.</span><button type="button" onClick="{{again}}">Изменить поездку</button></div></sc-if><sc-if value="{{form}}" hint-placeholder-val="{{true}}"><form onSubmit="{{send}}" noValidate="{{true}}">
+<div class="route" style="flex-direction:{{rowdir}}"><div class="fld">{{homeLabel}}<div class="in" style="background:#d5e5c6;overflow:hidden;text-overflow:ellipsis">Нижний Новгород</div></div><button class="sw" type="button" onClick="{{swap}}" aria-label="Поменять города местами"><span style="display:grid;transform:rotate(90deg)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v13M2.5 12.5 6 16l3.500-3.500M14 17V4M10.500 7.500 14 4l3.500 3.500"></path></svg></span></button><label class="fld">{{cityLabel}}<select class="in" value="{{to}}" onChange="{{setTo}}"><option value="msk">Москва</option><option value="vla">Владимир</option><option value="yar">Ярославль</option><option value="iva">Иваново</option><option value="kir">Киров</option><option value="yos">Йошкар-Ола</option><option value="kaz">Казань</option><option value="che">Чебоксары</option><option value="sar">Саранск</option><option value="arz">Арзамас</option><option value="svr">Саров</option><option value="other">Другой город</option></select></label></div>
+<label class="fld">Дата<input class="in" type="date" min="{{today}}" value="{{date}}" onChange="{{setDate}}"></label><label class="fld">Время подачи<input class="in" type="time" value="{{time}}" onChange="{{setTime}}"></label><label class="fld">Машина<select class="in" value="{{cls}}" onChange="{{setCls}}"><option value="eco">Эконом</option><option value="com">Комфорт</option><option value="van">Минивэн</option></select></label><label class="fld">Телефон<input class="in" type="tel" autocomplete="tel" placeholder="+7" value="{{phone}}" onChange="{{setPhone}}"></label><button class="go" type="submit">Заказать поездку</button>
+<div class="foot"><label class="agree"><input type="checkbox" checked="{{agree}}" onChange="{{setAgree}}"><span>Согласен на <a href="#top">обработку персональных данных</a></span></label><sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><p class="err" role="alert">{{err}}</p></sc-if></div></form></sc-if></div></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 910}}'>
+const CITIES={
+msk:{n:'Москва',v:'Москву',g:'Москвы',km:425,s:'L2',via:['Владимир',240]},
+vla:{n:'Владимир',v:'Владимир',g:'Владимира',km:240,s:'L2'},
+yar:{n:'Ярославль',v:'Ярославль',g:'Ярославля',km:350,s:'L1',via:['Иваново',240]},
+iva:{n:'Иваново',v:'Иваново',g:'Иванова',km:240,s:'L1'},
+kir:{n:'Киров',v:'Киров',g:'Кирова',km:570,s:'U',via:['Шахунья',240]},
+yos:{n:'Йошкар-Ола',v:'Йошкар-Олу',g:'Йошкар-Олы',km:330,s:'U',via:['Чебоксары',240]},
+kaz:{n:'Казань',v:'Казань',g:'Казани',km:395,s:'R1',via:['Чебоксары',240]},
+che:{n:'Чебоксары',v:'Чебоксары',g:'Чебоксар',km:240,s:'R1'},
+sar:{n:'Саранск',v:'Саранск',g:'Саранска',km:290,s:'R2',via:['Арзамас',112]},
+arz:{n:'Арзамас',v:'Арзамас',g:'Арзамаса',km:112,s:'R2'},
+svr:{n:'Саров',v:'Саров',g:'Сарова',km:190,s:'R2',via:['Арзамас',112]}
+};
+const RATE={eco:35,com:42,van:60};
+const rub=(n)=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
+const cost=(km,c)=>Math.round(km*RATE[c]/100)*100;
+const iso=(add)=>{const d=new Date();d.setDate(d.getDate()+add);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={to:'msk',rev:false,date:iso(1),time:'09:00',cls:'eco',day:'завтра',part:'утром',who:'2',phone:'',agree:false,err:'',done:false};}
+  base(){
+    const s=this.state,c=CITIES[s.to],set=(k)=>(e)=>this.setState({[k]:e.target.value,done:false,err:''});
+    const cls=this.phrase?(+s.who>4?'van':'eco'):s.cls;
+    const min=c?Math.round(c.km/75*60/10)*10:0;
+    const v={to:s.to,date:s.date,today:iso(0),time:s.time,cls:s.cls,phone:s.phone,agree:s.agree,err:s.err,hasErr:!!s.err,done:s.done,form:!s.done,
+      price:c?rub(cost(c.km,cls)):'По запросу',
+      trip:c?c.km+' км, около '+Math.floor(min/60)+' ч'+(min%60?' '+min%60+' мин':''):'Стоимость рассчитает диспетчер',
+      homeLabel:s.rev?'Куда':'Откуда',cityLabel:s.rev?'Откуда':'Куда',dir:s.rev?'column-reverse':'column',rowdir:s.rev?'row-reverse':'row',
+      setTo:set('to'),setDate:set('date'),setTime:set('time'),setCls:set('cls'),setPhone:set('phone'),
+      setAgree:(e)=>this.setState({agree:e.target.checked,err:''}),
+      swap:()=>this.setState({rev:!s.rev,done:false}),
+      again:()=>this.setState({done:false}),
+      send:(e)=>{e.preventDefault();
+        if(s.phone.replace(/\D/g,'').length<10)return this.setState({err:'Укажите номер целиком, например +7 900 123-45-67'});
+        if(!s.agree)return this.setState({err:'Отметьте согласие, без него мы не можем принять номер'});
+        this.setState({done:true,err:''});}};
+    for(const k in CITIES){v[k]={pick:()=>this.setState({to:k,done:false}),on:s.to===k,cls:s.to===k?'city on':'city',p:rub(cost(CITIES[k].km,cls)),km:CITIES[k].km+' км'};}
+    return v;
+  }
+  renderVals(){const v=this.base(),R={"msk": "M894 353C870 355 800 364 753 368C706 373 636 379 612 381M612 381C594 386 538 404 502 413C465 422 412 431 394 434", "vla": "M894 353C870 355 800 364 753 368C706 373 636 379 612 381", "iva": "M894 353C873 343 808 310 768 294C729 278 675 265 656 259", "yar": "M894 353C873 343 808 310 768 294C729 278 675 265 656 259M656 259C647 252 618 231 604 217C589 203 576 182 570 175", "kir": "M894 353C909 336 954 283 988 252C1022 221 1058 194 1098 165C1137 136 1183 98 1223 77C1263 56 1318 48 1338 42", "yos": "M894 353C913 361 969 397 1011 402C1054 406 1126 384 1149 381M1149 381C1157 369 1190 322 1199 311", "kaz": "M894 353C913 361 969 397 1011 402C1054 406 1126 384 1149 381M1149 381C1161 388 1199 417 1223 424C1247 432 1282 427 1294 427", "che": "M894 353C913 361 969 397 1011 402C1054 406 1126 384 1149 381", "arz": "M894 353C893 364 892 398 890 420C888 442 883 474 881 484", "sar": "M894 353C893 364 892 398 890 420C888 442 883 474 881 484M881 484C891 498 923 539 941 567C958 595 979 639 986 654", "svr": "M894 353C893 364 892 398 890 420C888 442 883 474 881 484M881 484C874 495 847 538 840 549"};v.road=R[this.state.to]||'M0 0';return v;}
+}
+</script>
+</body>
+</html>
